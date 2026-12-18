@@ -113,6 +113,30 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
     <a class="glass door" href="#speak"><span class="ic" style="background:var(--go)">S</span><h3>Speaking</h3><p>A park conversation and prompts for Friday's call.</p><p class="ur">پارک کی گفتگو اور جمعہ کی کال کی تیاری</p></a>
   </div>
 </section>
+<style>
+.inst{margin-top:22px;padding:26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.inst .k{font-size:13px;font-weight:800;color:var(--soft)}
+.inst h2{font-size:clamp(24px,3vw,30px);margin-top:4px}
+.inst p.d{color:var(--soft);margin-top:10px}
+.inst .ur{font-size:15px;color:var(--soft);margin-top:4px}
+.socials{display:flex;flex-wrap:wrap;gap:10px}
+.socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;transition:border-color .2s,transform .2s}
+.socials a:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.socials svg{width:20px;height:20px}
+.socials a:nth-child(1) svg{color:#6be3ff}.socials a:nth-child(2) svg{color:#ff7aa8}.socials a:nth-child(3) svg{color:#c8f2ff}.socials a:nth-child(4) svg{color:#7fb2ff}.socials a:nth-child(5) svg{color:#5fe0a0}
+@media(max-width:780px){.inst{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap">
+  <div class="glass inst">
+    <div>
+      <p class="k">ABOUT · ہمارے بارے میں</p>
+      <h2>Zia IT Training Center</h2>
+      <p class="d">A training institute in Gujranwala, founded by Qasim Zia, teaching practical digital skills such as MS Office, graphic design, video editing and social media marketing. This free English Community is part of Zia IT.</p>
+      <p class="ur">گوجرانوالہ کا ایک ٹریننگ ادارہ، جس کی بنیاد قاسم ضیاء نے رکھی۔ یہاں ایم ایس آفس، گرافک ڈیزائن، ویڈیو ایڈیٹنگ اور سوشل میڈیا مارکیٹنگ جیسی عملی ڈیجیٹل مہارتیں سکھائی جاتی ہیں۔ یہ مفت انگلش کمیونٹی بھی ضیاء آئی ٹی کا حصہ ہے۔</p>
+    </div>
+    <div class="socials"><a href="https://ziait.pk" target="_blank" rel="noopener" aria-label="ziait.pk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>ziait.pk</span></a><a href="https://www.instagram.com/ziait.pk/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@ziait.pk" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.6 3 2.6 4.8 5.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>TikTok</span></a><a href="https://www.facebook.com/ziait.pk" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H9v3h2.5V21z" fill="currentColor"/></svg><span>Facebook</span></a><a href="https://chat.whatsapp.com/D2bqF2DBgdv7EpMxlqwpmE" target="_blank" rel="noopener" aria-label="Community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8.4 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor"/></svg><span>Community</span></a></div>
+  </div>
+</section>
 </main>
 
 <main id="grammar" class="view" hidden>
@@ -337,6 +361,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
 .join small{display:block;color:var(--soft);font-size:14px;margin-top:8px;text-align:center}
 footer{color:var(--soft);font-size:14px;padding:22px 0;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flinks{display:flex;gap:16px;flex-wrap:wrap}.flinks a{text-decoration:none;color:var(--soft)}.flinks a:hover{color:var(--ink)}
 @media(max-width:700px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="join" id="join">
@@ -349,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <div><a class="btn" href="https://chat.whatsapp.com/D2bqF2DBgdv7EpMxlqwpmE" target="_blank" rel="noopener">Join on WhatsApp</a><small>Free to join · مفت شمولیت</small></div>
   </div>
 </section>
-<footer><div class="wrap"><span>Still Not Educated^ · Qasim Zia</span><span>Week 01 · The Park</span></div></footer>
+<footer><div class="wrap"><span>Still Not Educated^ · Qasim Zia · Zia IT Training Center</span><span class="flinks"><a href="https://ziait.pk" target="_blank" rel="noopener">ziait.pk</a><a href="https://www.instagram.com/ziait.pk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ziait.pk" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/ziait.pk" target="_blank" rel="noopener">Facebook</a></span></div></footer>
 
 <script>
 {

@@ -34,14 +34,31 @@ header{position:sticky;top:0;z-index:5;background:rgba(10,15,28,.72);backdrop-fi
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;flex-wrap:wrap}
 .mark{text-decoration:none;font-weight:900;font-size:20px;position:relative;padding-top:10px;white-space:nowrap}
 .mark b{color:var(--red)}
-.mark small{position:absolute;top:-4px;right:-8px;font:700 15px "Kalam",cursive;color:var(--red);transform:rotate(-6deg)}
+.mark small{position:absolute;top:-10px;right:-22px;font:700 15px "Kalam",cursive;color:var(--red);transform:rotate(-6deg)}
 nav{display:flex;gap:2px;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft)}
 nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs></svg>
+<style>
+.crt{display:inline-block;vertical-align:baseline;cursor:pointer}
+.crt svg{display:block;width:100%;height:auto;overflow:visible}
+.crt .body{animation:hop 3.2s ease-in-out infinite;transform-origin:20px 32px;transform-box:view-box}
+.crt .lids{animation:blink 4.6s infinite;transform-origin:20px 25px;transform-box:view-box}
+.crt.jump .body{animation:jump .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%,70%,100%{transform:translateY(0) scale(1,1)}78%{transform:translateY(0) scale(1.12,.86)}86%{transform:translateY(-5px) scale(.94,1.08)}93%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-14px) rotate(-12deg)}70%{transform:translateY(0) rotate(6deg)}100%{transform:none}}
+.mark .crt{width:26px;margin-left:3px;transform:translateY(-7px)}
+.hero h1 .crt{width:.7em;margin-left:.08em;transform:translateY(-.32em)}
+.join h2 .crt{width:.8em;margin-left:.1em;transform:translateY(-.3em)}
+.ins{display:inline-block;min-width:3ch}
+.ins.swap{animation:pop .5s}
+@keyframes pop{0%{opacity:0;transform:translateY(6px) rotate(-6deg)}100%{opacity:1}}
+</style>
 <header>
   <div class="wrap">
-    <a class="mark" href="#home">Still Not Educated<b>^</b><small>park</small></a>
+    <a class="mark" href="#home">Still Not Educated<span class="crt" role="img" aria-label="caret"></span><small class="ins" id="ins">park</small></a>
     <nav><a href="#grammar">Grammar</a><a href="#words">Words</a><a href="#speak">Speaking</a></nav>
   </div>
 </header>
@@ -76,7 +93,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
 </style>
 <section class="wrap hero">
   <span class="pill"><i></i>Week 01 · The Park · Level 1</span>
-  <h1>English, one week<br>at a time<b>^</b></h1>
+  <h1>English, one week<br>at a time<span class="crt" role="img" aria-label="caret"></span></h1>
   <p class="ur t">انگریزی، ہر ہفتے ایک قدم</p>
   <div class="glass today">
     <p class="k">TODAY'S LESSON · آج کا سبق</p>
@@ -232,6 +249,13 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
 .bk .yn button{min-height:40px;padding:6px 12px;border-radius:999px;border:0;font:800 13px "Figtree",sans-serif;cursor:pointer;background:#1a0b0b;color:#fff}
 .bk .yn button+button{background:rgba(26,11,11,.18);color:#1a0b0b}
 .card.known .front{border-color:#5fe0a0;box-shadow:inset 0 0 0 2px #5fe0a0}
+.deck:not(.urf) .front .w-ur,.deck:not(.urf) .bk .w-en,.deck.urf .front .w-en,.deck.urf .bk .w-ur{display:none}
+.front b.w-ur{background:none;color:#ffd9b8;font-weight:600;font-size:30px;line-height:1.8}
+.bk .w-en{font-size:26px;font-weight:900}
+.mode{display:inline-flex;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);margin-top:18px}
+.mode button{min-height:42px;padding:6px 16px;border-radius:999px;border:0;background:transparent;color:var(--soft);font:800 15px "Figtree",sans-serif;cursor:pointer}
+.mode button .ur{font-size:14px;line-height:1.2}
+.mode button[aria-pressed=true]{background:linear-gradient(135deg,#ff5a5f,#ffb347);color:#1a0b0b}
 .card.known .front small::after{content:" · known ✓";color:#5fe0a0}
 @media(max-width:900px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.card{height:210px}.front b{font-size:22px}}
@@ -242,20 +266,21 @@ nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
   <div class="tags"><span>Week 01 · The Park</span><span>12 words</span></div>
   <p style="color:var(--soft);margin-top:14px">Flip a card, guess the meaning, then tell the truth: did you know it?</p>
   <p class="ur" style="color:var(--soft);font-size:15px">کارڈ پلٹیں، معنی سوچیں، پھر ایمانداری سے بتائیں: کیا آپ کو آتا تھا؟</p>
+  <div class="mode" role="group" aria-label="Card language"><button type="button" id="m-en" aria-pressed="true">English first</button><button type="button" id="m-ur" aria-pressed="false"><span class="ur">اردو پہلے</span></button></div>
   <div class="score"><div class="bar"><i id="kbar"></i></div><b id="ktext">0 of 12 known</b><button class="btn ghost" type="button" id="kreset" style="min-height:42px;padding:8px 16px">Reset</button></div>
   <div class="deck" id="deck">
-    <div class="card"><div class="in"><button class="face front" type="button"><b>bench</b><small>tap to flip</small></button><div class="face bk"><span class="ur">بینچ</span><p>An old man is sitting on the bench.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>swing</b><small>tap to flip</small></button><div class="face bk"><span class="ur">جھولا</span><p>The kids love the swing.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>slide</b><small>tap to flip</small></button><div class="face bk"><span class="ur">پھسلن</span><p>My little brother loves the slide.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>jogging track</b><small>tap to flip</small></button><div class="face bk"><span class="ur">جاگنگ ٹریک</span><p>My father walks on the jogging track.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>shade</b><small>tap to flip</small></button><div class="face bk"><span class="ur">سایہ</span><p>Let's sit in the shade of that tree.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>fresh air</b><small>tap to flip</small></button><div class="face bk"><span class="ur">تازہ ہوا</span><p>I feel the fresh air in the morning.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>breeze</b><small>tap to flip</small></button><div class="face bk"><span class="ur">ہلکی ٹھنڈی ہوا</span><p>A cool breeze is blowing.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>stroll</b><small>tap to flip</small></button><div class="face bk"><span class="ur">آرام سے ٹہلنا</span><p>We took a stroll after dinner.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>chirp</b><small>tap to flip</small></button><div class="face bk"><span class="ur">چہچہانا</span><p>Small birds chirp in the trees.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>rustle</b><small>tap to flip</small></button><div class="face bk"><span class="ur">سرسرانا</span><p>Dry leaves rustle under our feet.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>picnic</b><small>tap to flip</small></button><div class="face bk"><span class="ur">پکنک</span><p>Our family had a picnic on Sunday.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
-    <div class="card"><div class="in"><button class="face front" type="button"><b>litter</b><small>tap to flip</small></button><div class="face bk"><span class="ur">کچرا</span><p>Please don't leave litter on the grass.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">bench</b><b class="w-ur ur">بینچ</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">بینچ</span><span class="w-en">bench</span><p>An old man is sitting on the bench.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">swing</b><b class="w-ur ur">جھولا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">جھولا</span><span class="w-en">swing</span><p>The kids love the swing.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">slide</b><b class="w-ur ur">پھسلن</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">پھسلن</span><span class="w-en">slide</span><p>My little brother loves the slide.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">jogging track</b><b class="w-ur ur">جاگنگ ٹریک</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">جاگنگ ٹریک</span><span class="w-en">jogging track</span><p>My father walks on the jogging track.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">shade</b><b class="w-ur ur">سایہ</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">سایہ</span><span class="w-en">shade</span><p>Let's sit in the shade of that tree.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">fresh air</b><b class="w-ur ur">تازہ ہوا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">تازہ ہوا</span><span class="w-en">fresh air</span><p>I feel the fresh air in the morning.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">breeze</b><b class="w-ur ur">ہلکی ٹھنڈی ہوا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">ہلکی ٹھنڈی ہوا</span><span class="w-en">breeze</span><p>A cool breeze is blowing.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">stroll</b><b class="w-ur ur">آرام سے ٹہلنا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">آرام سے ٹہلنا</span><span class="w-en">stroll</span><p>We took a stroll after dinner.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">chirp</b><b class="w-ur ur">چہچہانا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">چہچہانا</span><span class="w-en">chirp</span><p>Small birds chirp in the trees.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">rustle</b><b class="w-ur ur">سرسرانا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">سرسرانا</span><span class="w-en">rustle</span><p>Dry leaves rustle under our feet.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">picnic</b><b class="w-ur ur">پکنک</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">پکنک</span><span class="w-en">picnic</span><p>Our family had a picnic on Sunday.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b class="w-en">litter</b><b class="w-ur ur">کچرا</b><small>tap to flip</small></button><div class="face bk"><span class="w-ur ur">کچرا</span><span class="w-en">litter</span><p>Please don't leave litter on the grass.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
   </div>
   <div style="display:flex;justify-content:flex-end;margin-top:22px"><a class="btn" href="#speak">Next: speaking ›</a></div>
 </div>
@@ -317,17 +342,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <section class="join" id="join">
   <div class="wrap">
     <div>
-      <h2>Learn with us<b>^</b></h2>
+      <h2>Learn with us<span class="crt" role="img" aria-label="caret"></span></h2>
       <p>Free English Community on WhatsApp, with a live audio call every Friday at 8 PM.</p>
       <p class="ur">واٹس ایپ پر مفت انگلش کمیونٹی، ہر جمعہ رات 8 بجے لائیو آڈیو کال۔</p>
     </div>
-    <div><a class="btn" href="https://wa.me/923104901000?text=I%20want%20to%20join%20the%20English%20Community" target="_blank" rel="noopener">Join on WhatsApp</a><small>WhatsApp <span dir="ltr">0310 4901000</span></small></div>
+    <div><a class="btn" href="https://chat.whatsapp.com/D2bqF2DBgdv7EpMxlqwpmE" target="_blank" rel="noopener">Join on WhatsApp</a><small>Free to join · مفت شمولیت</small></div>
   </div>
 </section>
 <footer><div class="wrap"><span>Still Not Educated^ · Qasim Zia</span><span>Week 01 · The Park</span></div></footer>
 
 <script>
 {
+  const CARET = '<svg viewBox="0 0 40 34"><g class="body"><path d="M3 29 L20 12 L37 29" fill="none" stroke="url(#cg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><g class="lids"><circle cx="15" cy="25" r="3.2" fill="#fff"/><circle cx="25" cy="25" r="3.2" fill="#fff"/><circle class="pp" cx="15" cy="25" r="1.6" fill="#1a0b0b"/><circle class="pp" cx="25" cy="25" r="1.6" fill="#1a0b0b"/></g></g></svg>';
+  const carets = [...document.querySelectorAll('.crt')];
+  carets.forEach(c => {
+    c.innerHTML = CARET;
+    c.addEventListener('click', e => { e.preventDefault(); c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump'); });
+  });
+  addEventListener('pointermove', e => {
+    carets.forEach(c => {
+      const r = c.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .7);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1.4, d / 60);
+      c.querySelectorAll('.pp').forEach(p => p.setAttribute('transform', 'translate(' + (dx / d * k).toFixed(2) + ' ' + (dy / d * k).toFixed(2) + ')'));
+    });
+  });
+  const insWords = ['park', 'swing', 'bench', 'breeze', 'shade', 'you'];
+  let wi = 0;
+  const ins = document.getElementById('ins');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    wi = (wi + 1) % insWords.length;
+    ins.textContent = insWords[wi];
+    ins.classList.remove('swap'); void ins.offsetWidth; ins.classList.add('swap');
+  }, 2600);
   const views = [...document.querySelectorAll('.view')];
   const links = [...document.querySelectorAll('nav a')];
   const show = () => {
@@ -424,6 +472,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       save(); paint(); c.classList.remove('on');
     }));
   });
+  const deck = $('deck');
+  const setMode = ur => {
+    deck.classList.toggle('urf', ur);
+    $('m-en').setAttribute('aria-pressed', !ur); $('m-ur').setAttribute('aria-pressed', ur);
+    cards.forEach(c => c.classList.remove('on'));
+    try { localStorage.setItem('sne-mode', ur ? 'ur' : 'en'); } catch (e) {}
+  };
+  $('m-en').addEventListener('click', () => setMode(false));
+  $('m-ur').addEventListener('click', () => setMode(true));
+  try { if (localStorage.getItem('sne-mode') === 'ur') setMode(true); } catch (e) {}
   $('kreset').addEventListener('click', () => { known.clear(); save(); paint(); cards.forEach(c => c.classList.remove('on')); });
   paint();
 }

@@ -4,480 +4,313 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Still Not Educated English</title>
-<meta name="claude:search" content="An English-learning website for Urdu speakers, built as a weekly journey through everyday places. The home page has a level bar that moves from Urdu-first to English-only and a numbered list of weekly lessons, and each lesson has objectives, vocabulary, grammar, a dialogue and interactive exercises. Clean white lesson cards on light grey, with red proofreading carets as its mark, similar in structure to an online English course library.">
+<meta name="claude:search" content="A dark, gradient-styled English-learning site for Urdu speakers. The home page shows today's lesson and three doors: a grammar page on subject, verb and object with a tap-the-parts game, a flip-card vocabulary game with park words, and a speaking page with a dialogue and practice prompts. Its mark is a red proofreading caret, and explanations are in Urdu and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Kalam:wght@700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Kalam:wght@700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f1f2f4,#111418);--card:light-dark(#ffffff,#1b2027);--ink:light-dark(#1f2430,#e8ebef);--soft:light-dark(#5b6170,#a3abb8);--line:light-dark(#e3e5ea,#2a313b);--red:#e0352b;--blue:light-dark(#0b6ea8,#7cc4f0);--box:light-dark(#e4f2fb,#13283a);--l1:#2b8fd6;--l2:#45a84a;--l3:#ef8a22;--l4:#e0352b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--ink:#eef2f7;--soft:#a9b3c4;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);--red:#ff4d4d;--gs:linear-gradient(135deg,#3aa0ff,#6be3ff);--gv:linear-gradient(135deg,#ff5a5f,#ffb347);--go:linear-gradient(135deg,#2fd08a,#c4f27c);--cs:#5cc4ff;--cv:#ff8a50;--co:#5fe0a0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Figtree",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;background:#0a0f1c}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.6 "Figtree",system-ui,sans-serif;overflow-x:clip;background:radial-gradient(900px 520px at 0% -10%,#4a1424 0%,transparent 60%),radial-gradient(900px 560px at 100% 0%,#0d3a5a 0%,transparent 58%),radial-gradient(800px 500px at 50% 110%,#123d2f 0%,transparent 60%),#0a0f1c;background-attachment:fixed}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.02em}
 p{margin:0}
 a{color:inherit}
 .ur{font-family:"Noto Nastaliq Urdu",serif;direction:rtl;line-height:2.1;font-weight:400}
-.wrap{max-width:1040px;margin-inline:auto;padding-inline:max(4vw,16px)}
-.card{background:var(--card);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
-.badge i{font-style:normal;display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 6px;border-radius:4px;font-size:13px;font-weight:700}
-.b1 i{background:light-dark(#e3f1fb,#13283a);color:var(--l1);border:1px solid #9ccdee}
-.b0 i{background:light-dark(#eceef1,#252b33);color:var(--soft);border:1px solid var(--line)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(6px)}
+.grad{background:linear-gradient(90deg,#ff6b6b,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit;color:#1a0b0b;background:linear-gradient(135deg,#ff5a5f,#ffb347);box-shadow:0 8px 24px rgba(255,90,95,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
-.mark{text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.01em;position:relative;padding-top:10px;white-space:nowrap}
-.mark b{color:var(--red);font-weight:800}
-.mark small{position:absolute;top:-4px;right:-6px;font:700 15px "Kalam",cursive;color:var(--red);transform:rotate(-6deg)}
-nav{display:flex;gap:4px}
-nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:6px}
-nav a:hover{background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:rgba(10,15,28,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;flex-wrap:wrap}
+.mark{text-decoration:none;font-weight:900;font-size:20px;position:relative;padding-top:10px;white-space:nowrap}
+.mark b{color:var(--red)}
+.mark small{position:absolute;top:-4px;right:-8px;font:700 15px "Kalam",cursive;color:var(--red);transform:rotate(-6deg)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;color:var(--soft)}
+nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--glass)}
 </style>
 <header>
   <div class="wrap">
     <a class="mark" href="#home">Still Not Educated<b>^</b><small>park</small></a>
-    <nav><a href="#home">Lessons</a><a href="#week-1">Week 01</a><a href="#join">Join</a></nav>
+    <nav><a href="#grammar">Grammar</a><a href="#words">Words</a><a href="#speak">Speaking</a></nav>
   </div>
 </header>
 
 <main id="home" class="view">
 <style>
-.hero{padding-block:clamp(36px,6vw,64px) 28px;text-align:center}
-.hero h1{font-size:clamp(34px,5vw,50px);letter-spacing:-.02em}
+.hero{padding-block:clamp(40px,8vw,88px) 20px;text-align:center}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--soft)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#2fd08a;box-shadow:0 0 0 4px rgba(47,208,138,.2)}
+.hero h1{font-size:clamp(40px,7vw,76px);margin-top:20px}
 .hero h1 b{color:var(--red)}
-.hero .ur.h{font-size:clamp(20px,2.6vw,26px);margin-top:8px;color:var(--soft)}
-.hero p.lead{max-width:640px;margin:16px auto 0;color:var(--soft)}
-.hero p.ur.lead{font-size:16px;margin-top:6px}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:16px}
-.btn.p{background:var(--red);border-color:var(--red);color:#fff}
-.levels{padding:22px 24px;margin-top:8px}
-.levels h2{font-size:18px}
-.levels .sub{color:var(--soft);font-size:15px;margin-top:4px}
-.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}
-.bar div{position:relative;padding-top:22px}
-.bar div::before{content:"";position:absolute;top:6px;left:0;right:0;height:8px;border-radius:4px;background:var(--c)}
-.bar div.now::after{content:"";position:absolute;top:-1px;left:-2px;width:22px;height:22px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
-.bar b{display:block;color:var(--c);font-size:15px}
-.bar span{font-size:14px;color:var(--soft);display:block}
-.bar .ur{font-size:13px;line-height:1.9}
-.bar em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:1px 6px;margin-inline-start:6px}
-@media(max-width:640px){.bar{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}}
+.hero .ur.t{font-size:clamp(20px,3vw,28px);color:var(--soft);margin-top:10px}
+.hero p.l{color:var(--soft);max-width:560px;margin:14px auto 0}
+.today{margin:34px auto 0;max-width:820px;padding:28px;position:relative;overflow:hidden}
+.today::before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:22px;background:linear-gradient(135deg,#3aa0ff,#ff5a5f,#2fd08a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.today .k{font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.02em}
+.today h2{font-size:clamp(28px,4vw,40px);margin-top:6px}
+.svo3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.chip{display:grid;justify-items:center;gap:6px}
+.chip span{font-size:clamp(20px,3vw,28px);font-weight:800;padding:12px 20px;border-radius:16px;color:#0a0f1c}
+.chip small{font-size:13px;font-weight:800;color:var(--soft)}
+.s span{background:var(--gs)}.v span{background:var(--gv)}.o span{background:var(--go)}
+.today .btn{margin-top:26px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.door{padding:22px;text-decoration:none;display:grid;gap:8px;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}
+.door .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 22px "Figtree",sans-serif;color:#0a0f1c}
+.door h3{font-size:22px}
+.door p{color:var(--soft);font-size:15px}
+.door .ur{font-size:14px}
+@media(max-width:780px){.doors{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="wrap hero">
-  <h1>English, one week at a time<b>^</b></h1>
-  <p class="ur h">انگریزی، ہر ہفتے ایک قدم</p>
-  <p class="lead">I'm Qasim Zia, a software engineer and teacher. I'm improving my spoken English in public, one everyday place at a time, and you can learn with me. Explanations start in Urdu and move to English as we grow.</p>
-  <p class="ur lead">میں قاسم ضیاء ہوں، سافٹ ویئر انجینئر اور استاد۔ میں سب کے سامنے اپنی بولنے والی انگریزی بہتر کر رہا ہوں، ہر ہفتے روزمرہ زندگی کی ایک جگہ کے ساتھ، اور آپ بھی میرے ساتھ سیکھ سکتے ہیں۔ شروع میں سمجھانا اردو میں ہوگا، اور جیسے جیسے ہم آگے بڑھیں گے، انگریزی بڑھتی جائے گی۔</p>
-  <div class="btns"><a class="btn p" href="#week-1">Start Week 01 · ہفتہ 1 شروع کریں</a><a class="btn" href="#join">Join the community</a></div>
-</section>
-
-<section class="wrap">
-  <div class="card levels">
-    <h2>How the language grows</h2>
-    <p class="sub">Each level uses a little more English. We are at Level 1 now.</p>
-    <div class="bar">
-      <div class="now" style="--c:var(--l1)"><b>Level 1<em>Now</em></b><span>Urdu-first</span><span class="ur">سمجھانا زیادہ تر اردو میں</span></div>
-      <div style="--c:var(--l2)"><b>Level 2</b><span>Half and half</span><span class="ur">آدھا اردو، آدھا انگریزی</span></div>
-      <div style="--c:var(--l3)"><b>Level 3</b><span>English-first</span><span class="ur">زیادہ تر انگریزی</span></div>
-      <div style="--c:var(--l4)"><b>Level 4</b><span>English only</span><span class="ur">صرف انگریزی</span></div>
+  <span class="pill"><i></i>Week 01 · The Park · Level 1</span>
+  <h1>English, one week<br>at a time<b>^</b></h1>
+  <p class="ur t">انگریزی، ہر ہفتے ایک قدم</p>
+  <div class="glass today">
+    <p class="k">TODAY'S LESSON · آج کا سبق</p>
+    <h2>Subject, verb, object</h2>
+    <div class="svo3" aria-label="The kids, love, the swing">
+      <div class="chip s"><span>The kids</span><small>Subject · فاعل</small></div>
+      <div class="chip v"><span>love</span><small>Verb · فعل</small></div>
+      <div class="chip o"><span>the swing</span><small>Object · مفعول</small></div>
     </div>
+    <a class="btn" href="#grammar">Start today's lesson · سبق شروع کریں</a>
   </div>
 </section>
-
-<style>
-.course{margin-top:18px}
-.chead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
-.chead svg{width:120px;height:90px;border-radius:4px}
-.chead h2{font-size:22px}
-.chead p{color:var(--soft);font-size:15px;margin-top:4px}
-.chead .ur{font-size:14px;margin-top:2px}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{border-bottom:1px solid var(--line)}
-.rows li:last-child{border:0}
-.rows a,.rows div.r{display:grid;grid-template-columns:92px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 24px;text-decoration:none;min-height:56px}
-.rows a:hover{background:var(--bg)}
-.rows .n{color:var(--soft);font-size:15px}
-.rows .t{font-weight:700}
-.rows .t span{font-weight:400;color:var(--soft);font-size:14px;margin-inline-start:8px}
-.rows .arr{color:var(--soft);font-size:14px}
-.rows .soon{opacity:.6}
-@media(max-width:640px){.chead{grid-template-columns:minmax(0,1fr)}.rows a,.rows div.r{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.rows .n{grid-column:1/-1}.rows .arr{display:none}}
-</style>
-<section class="wrap course">
-  <div class="card">
-    <div class="chead">
-      <svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#bfe3f7"/><path d="M0 62c30-10 60-8 120-4v32H0z" fill="#69b85b"/><path d="M0 74c40-6 80-6 120-2v18H0z" fill="#4e9d45"/><rect x="26" y="38" width="7" height="30" fill="#7a4a26"/><circle cx="29" cy="32" r="18" fill="#3d8a3a"/><circle cx="24" cy="27" r="9" fill="#5bb04f"/><rect x="48" y="60" width="34" height="4" rx="1" fill="#a5612f"/><rect x="48" y="54" width="34" height="3" rx="1" fill="#a5612f"/><path d="M51 64v8M79 64v8" stroke="#333" stroke-width="2"/><path d="M92 40h22M94 40l-6 30M112 40l6 30" stroke="#e0352b" stroke-width="3" stroke-linecap="round"/><path d="M100 40v18M106 40v18" stroke="#555"/><rect x="97" y="57" width="12" height="3" fill="#1f2430"/></svg>
-      <div>
-        <h2>Everyday places</h2>
-        <p>One place from daily life each week: its words, one grammar point, and a conversation you can use.</p>
-        <p class="ur">ہر ہفتے روزمرہ زندگی کی ایک جگہ: اس کے الفاظ، گرامر کا ایک نکتہ، اور ایک گفتگو جو آپ استعمال کر سکیں۔</p>
-      </div>
-    </div>
-    <ul class="rows">
-      <li><a href="#week-1"><span class="n">Week 01</span><span class="t">The Park<span>14–20 Dec</span></span><span class="badge b1"><i>1</i>Urdu-first</span><span class="arr">Open ›</span></a></li>
-      <li class="soon"><div class="r"><span class="n">Week 02</span><span class="t">Winter<span>21–27 Dec</span></span><span class="badge b0"><i>1</i>Coming soon</span><span class="arr"></span></div></li>
-      <li class="soon"><div class="r"><span class="n">Week 03</span><span class="t">Wedding Season<span>28 Dec – 3 Jan</span></span><span class="badge b0"><i>1</i>Coming soon</span><span class="arr"></span></div></li>
-    </ul>
-  </div>
-</section>
-
-<style>
-.about{margin-top:18px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
-.about h2{font-size:20px}
-.about p{color:var(--soft);font-size:15px;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:14px;font-weight:600;background:var(--bg)}
-@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="wrap">
-  <div class="card about">
-    <div><h2>Why "Still Not Educated"?</h2><p>The ^ is the proofreader's mark for "insert something here". There is always one more thing to add, and every week we add a place.</p><p class="ur">^ کا نشان پروف ریڈنگ میں ہوتا ہے، مطلب "یہاں کچھ ڈالنا ہے"۔ سیکھنے میں ہمیشہ کچھ نیا ڈالنے کو ہوتا ہے، اور ہر ہفتے ہم ایک نئی جگہ ڈالتے ہیں۔</p></div>
-    <div class="chips"><span>Software engineer</span><span>Teacher</span><span>MS Office</span><span>Automation</span></div>
+  <div class="doors">
+    <a class="glass door" href="#grammar"><span class="ic" style="background:var(--gs)">G</span><h3>Grammar</h3><p>Subject, verb and object, with a tap game.</p><p class="ur">فاعل، فعل اور مفعول، ایک کھیل کے ساتھ</p></a>
+    <a class="glass door" href="#words"><span class="ic" style="background:var(--gv)">W</span><h3>Words</h3><p>12 park words. Flip the cards and test yourself.</p><p class="ur">پارک کے بارہ الفاظ، کارڈ پلٹ کر خود کو آزمائیں</p></a>
+    <a class="glass door" href="#speak"><span class="ic" style="background:var(--go)">S</span><h3>Speaking</h3><p>A park conversation and prompts for Friday's call.</p><p class="ur">پارک کی گفتگو اور جمعہ کی کال کی تیاری</p></a>
   </div>
 </section>
 </main>
 
-<main id="week-1" class="view" hidden>
+<main id="grammar" class="view" hidden>
 <style>
-.crumb{font-size:14px;color:var(--soft);padding-top:28px}
-.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
-.top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:26px 28px;margin-top:10px;align-items:center}
-.top h1{font-size:clamp(32px,4.5vw,44px);letter-spacing:-.02em}
-.top h1 .ur{font-size:.55em;color:var(--soft);margin-left:14px}
-.meta{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;color:var(--soft);font-size:14px}
-.top svg{width:100%;height:auto;border-radius:4px}
-.obj{background:var(--box);padding:26px 28px;margin-top:4px}
-.obj h2{color:var(--blue);font-size:24px}
-.obj ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px}
-.obj li::before{content:"^";color:var(--red);font-weight:800;margin-inline-end:10px}
-.obj .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.obj .ur li{font-size:15px}
-.obj .ur li::before{margin:0 0 0 10px}
-@media(max-width:760px){.top,.obj .cols{grid-template-columns:minmax(0,1fr)}}
+.page{padding-block:30px 10px}
+.back{display:inline-block;color:var(--soft);text-decoration:none;font-weight:700;font-size:15px;min-height:32px}
+.page h1{font-size:clamp(34px,5vw,52px);margin-top:10px}
+.page h1 .ur{font-size:.5em;color:var(--soft);margin-left:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tags span{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--soft)}
+.step{margin-top:20px;padding:26px}
+.step .n{font-size:13px;font-weight:800;color:var(--soft)}
+.step h2{font-size:26px;margin-top:4px}
+.step .ur.x{font-size:17px;margin-top:12px}
+.step p.en{color:var(--soft);margin-top:6px}
+.order{display:grid;gap:14px;margin-top:20px}
+.order .row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.order .lab{font-size:14px;font-weight:800;color:var(--soft)}
+.order .bl{display:flex;gap:8px;flex-wrap:wrap}
+.order .bl span{padding:8px 14px;border-radius:12px;font-weight:800;color:#0a0f1c}
+.order .ur .bl{direction:rtl}
+.order .bl span.ur{line-height:1.6;font-size:18px;padding:6px 14px}
+.note{margin-top:12px;font-size:15px;color:var(--soft)}
+.note b{color:#ffb347}
+.egs{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.egs li{font-size:19px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.04)}
+.egs .S{color:var(--cs);font-weight:800}.egs .V{color:var(--cv);font-weight:800}.egs .O{color:var(--co);font-weight:800}
+.egs small{display:block;font-family:"Noto Nastaliq Urdu",serif;direction:rtl;color:var(--soft);font-size:14px;line-height:1.9}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:700}
+.key .S{color:var(--cs)}.key .V{color:var(--cv)}.key .O{color:var(--co)}
+@media(max-width:560px){.order .row{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap">
-  <p class="crumb"><a href="#home">Lessons</a> / Everyday places / Week 01</p>
-  <div class="card top">
-    <div>
-      <h1>The Park<span class="ur">پارک</span></h1>
-      <div class="meta"><span class="badge b1"><i>1</i>Urdu-first</span><span>14–20 Dec</span><span>9 exercises</span></div>
-    </div>
-    <svg viewBox="0 0 300 180" role="img" aria-label="A park with a tree, a bench in its shade, a jogging track and a swing"><rect width="300" height="180" fill="#bfe3f7"/><circle cx="250" cy="34" r="16" fill="#ffd34d"/><path d="M0 116c80-22 160-16 300-10v74H0z" fill="#79c46a"/><path d="M0 142c90-12 190-12 300-6v44H0z" fill="#56a84c"/><path d="M150 180c10-24 40-40 30-62-6-12 10-20 26-26h10c-18 8-26 16-20 28 10 22-14 40-22 60z" fill="#ead3a0"/><ellipse cx="66" cy="146" rx="56" ry="9" fill="#2c6b30" opacity=".35"/><rect x="52" y="74" width="12" height="74" fill="#7a4a26"/><circle cx="58" cy="62" r="36" fill="#3d8a3a"/><circle cx="84" cy="80" r="22" fill="#3d8a3a"/><circle cx="46" cy="50" r="18" fill="#5bb04f"/><rect x="34" y="128" width="62" height="6" rx="2" fill="#a5612f"/><rect x="34" y="118" width="62" height="5" rx="2" fill="#c27a43"/><path d="M38 134v14M92 134v14" stroke="#333" stroke-width="3"/><path d="M226 96h50M230 96l-10 48M272 96l10 48" stroke="#e0352b" stroke-width="5" stroke-linecap="round"/><path d="M244 96v30M256 96v30" stroke="#555" stroke-width="1.5"/><rect x="240" y="125" width="20" height="5" rx="2" fill="#1f2430"/></svg>
-  </div>
-  <div class="card obj">
-    <h2>Learning Objectives</h2>
-    <div class="cols">
-      <div><p style="font-weight:700;margin-top:10px">In this lesson you will:</p>
-        <ul><li>Learn 12 park words</li><li>Find the subject, verb and object in a sentence</li><li>Tell an object apart from a place like "in the park"</li><li>Use two objects with "give" and "throw"</li><li>Talk about a park for one minute</li></ul></div>
-      <div class="ur"><p style="margin-top:10px;font-weight:600">اس سبق میں آپ:</p>
-        <ul><li>پارک کے بارہ الفاظ سیکھیں گے</li><li>جملے میں فاعل، فعل اور مفعول پہچانیں گے</li><li>مفعول اور جگہ بتانے والے حصے میں فرق سمجھیں گے</li><li>give اور throw کے ساتھ دو مفعول استعمال کریں گے</li><li>ایک منٹ پارک کے بارے میں بولیں گے</li></ul></div>
-    </div>
-  </div>
-</div>
+<div class="wrap page">
+  <a class="back" href="#home">‹ Home</a>
+  <h1>Subject, verb, object<span class="ur">فاعل، فعل، مفعول</span></h1>
+  <div class="tags"><span>Week 01 · The Park</span><span>Level 1 · Urdu-first</span><span>About 10 minutes</span></div>
 
-<style>
-.ex{margin-top:18px;padding:26px 28px}
-.ex .k{font-size:14px;font-weight:700;color:var(--soft)}
-.ex h2{font-size:26px;margin-top:2px}
-.ex .ins{color:var(--soft);margin-top:6px}
-.ex .ins.ur{font-size:15px;margin-top:2px}
-.read{margin-top:16px;border-inline-start:4px solid var(--red);padding:6px 0 6px 18px;font-size:19px}
-.fix{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.fix li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:12px 14px;background:var(--bg);border-radius:6px}
-.fix s{color:var(--red);text-decoration-thickness:2px}
-.fix b{color:var(--l2)}
-.fix .ur{grid-column:1/-1;font-size:14px;color:var(--soft);line-height:1.9}
-@media(max-width:600px){.fix li{grid-template-columns:minmax(0,1fr)}}
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
-th{text-align:start;font-size:13px;color:var(--soft);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{font-weight:700;white-space:nowrap}
-td:first-child::before{content:"^";color:var(--red);margin-inline-end:6px}
-td.ur{font-size:16px;line-height:1.8}
-</style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 1</p><h2>Warm-up: a night in the park</h2>
-    <p class="ins">Read this short story aloud twice.</p>
-    <p class="ins ur">یہ چھوٹی سی کہانی دو بار اونچی آواز میں پڑھیں۔</p>
-    <p class="read">I usually go to the park in the morning, but I missed a few days, so I went at 11 PM. It was so peaceful. There were very few people, so I could really feel the fresh air.</p>
-    <h3 style="margin-top:22px;font-size:18px">Common mistakes in this story</h3>
-    <ul class="fix">
-      <li><s>I usually goes</s><b>I usually go</b><span class="ur">I کے ساتھ فعل پر s نہیں لگتا۔</span></li>
-      <li><s>Last night I go there</s><b>Last night I went there</b><span class="ur">جو کام ہو چکا، اس کے لیے فعل کی پچھلی شکل آتی ہے: go سے went۔</span></li>
-      <li><s>People were very less</s><b>There were very few people</b><span class="ur">جو چیزیں گنی جا سکیں، ان کے لیے few آتا ہے، less نہیں۔</span></li>
-      <li><s>We will not able to feel</s><b>We can't feel</b><span class="ur">"کر نہیں سکتے" کے لیے سیدھا can't بولیں۔</span></li>
+  <section class="glass step">
+    <p class="n">STEP 1</p><h2>Three parts of a sentence</h2>
+    <p class="ur x">ہر جملے کے تین اہم حصے ہوتے ہیں۔ فاعل (subject) وہ ہے جو کام کرتا ہے۔ فعل (verb) خود کام ہے۔ مفعول (object) وہ ہے جس پر کام ہوتا ہے۔</p>
+    <p class="en">Subject = who does it. Verb = the action. Object = what the action happens to.</p>
+    <div class="svo3" style="justify-content:flex-start">
+      <div class="chip s"><span>Who?</span><small>Subject · کون؟</small></div>
+      <div class="chip v"><span>Does what?</span><small>Verb · کیا کیا؟</small></div>
+      <div class="chip o"><span>To what?</span><small>Object · کس پر؟</small></div>
+    </div>
+  </section>
+
+  <section class="glass step">
+    <p class="n">STEP 2</p><h2>The big difference from Urdu</h2>
+    <p class="ur x">اردو میں فعل جملے کے آخر میں آتا ہے۔ انگریزی میں فعل درمیان میں آتا ہے، فاعل کے فوراً بعد۔ بس یہی ایک بات یاد رکھیں۔</p>
+    <div class="order">
+      <div class="row"><span class="lab">Urdu</span><div class="bl" style="direction:rtl"><span class="ur" style="background:var(--gs)">بچوں کو</span><span class="ur" style="background:var(--go)">جھولا</span><span class="ur" style="background:var(--gv)">پسند ہے</span></div></div>
+      <div class="row"><span class="lab">English</span><div class="bl"><span style="background:var(--gs)">The kids</span><span style="background:var(--gv)">love</span><span style="background:var(--go)">the swing</span></div></div>
+    </div>
+    <p class="note">The orange verb moves from the <b>end</b> in Urdu to the <b>middle</b> in English.</p>
+  </section>
+
+  <section class="glass step">
+    <p class="n">STEP 3</p><h2>See it in the park</h2>
+    <ul class="egs">
+      <li><span class="S">The gardener</span> <span class="V">waters</span> <span class="O">the plants</span>.<small>مالی پودوں کو پانی دیتا ہے۔</small></li>
+      <li><span class="S">My brother</span> <span class="V">reads</span> <span class="O">a book</span> in the park.<small>میرا بھائی پارک میں کتاب پڑھتا ہے۔</small></li>
+      <li><span class="S">The old man</span> <span class="V">feeds</span> <span class="O">the pigeons</span> every morning.<small>بوڑھا آدمی ہر صبح کبوتروں کو دانہ ڈالتا ہے۔</small></li>
     </ul>
-  </section>
-
-  <section class="card ex">
-    <p class="k">Exercise 2</p><h2>Vocabulary</h2>
-    <p class="ins">Say each word and its example sentence aloud.</p>
-    <p class="ins ur">ہر لفظ اور اس کی مثال کا جملہ اونچی آواز میں بولیں۔</p>
-    <div style="overflow-x:auto">
-    <table class="stack">
-      <thead><tr><th>Word</th><th>Urdu</th><th>Example</th></tr></thead>
-      <tbody>
-        <tr><td>bench</td><td class="ur">بینچ</td><td>An old man is sitting on the bench.</td></tr>
-        <tr><td>swing</td><td class="ur">جھولا</td><td>The kids love the swing.</td></tr>
-        <tr><td>slide</td><td class="ur">پھسلن</td><td>My little brother loves the slide.</td></tr>
-        <tr><td>jogging track</td><td class="ur">جاگنگ ٹریک</td><td>My father walks on the jogging track every morning.</td></tr>
-        <tr><td>shade</td><td class="ur">سایہ</td><td>Let's sit in the shade of that tree.</td></tr>
-        <tr><td>fresh air</td><td class="ur">تازہ ہوا</td><td>I feel the fresh air in the morning.</td></tr>
-        <tr><td>breeze</td><td class="ur">ہلکی ٹھنڈی ہوا</td><td>A cool breeze is blowing.</td></tr>
-        <tr><td>stroll</td><td class="ur">آرام سے ٹہلنا</td><td>We took a stroll after dinner.</td></tr>
-        <tr><td>chirp</td><td class="ur">چہچہانا</td><td>Small birds chirp in the trees.</td></tr>
-        <tr><td>rustle</td><td class="ur">سرسرانا</td><td>Dry leaves rustle under our feet.</td></tr>
-        <tr><td>picnic</td><td class="ur">پکنک</td><td>Our family had a picnic on Sunday.</td></tr>
-        <tr><td>litter</td><td class="ur">کچرا</td><td>Please don't leave litter on the grass.</td></tr>
-      </tbody>
-    </table>
-    </div>
+    <div class="key"><span class="S">Subject</span><span class="V">Verb</span><span class="O">Object</span></div>
+    <p class="note">"in the park" and "every morning" are not objects. They only tell <b>where</b> and <b>when</b>.</p>
+    <p class="ur" style="font-size:14px;color:var(--soft);margin-top:2px">in the park اور every morning مفعول نہیں، یہ صرف جگہ اور وقت بتاتے ہیں۔</p>
   </section>
 </div>
 
 <style>
-.svo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.svo div{border-radius:6px;padding:14px;text-align:center;border:2px solid var(--c)}
-.svo b{display:block;font-size:13px;color:var(--c);font-weight:800}
-.svo span{display:block;font-size:20px;font-weight:700;margin-top:4px}
-.svo small{display:block;font-family:"Noto Nastaliq Urdu",serif;font-size:14px;color:var(--soft);line-height:1.9}
-.urx{margin-top:16px;font-size:17px}
-.rule{margin-top:18px;background:var(--bg);border-radius:6px;padding:16px 18px}
-.rule h3{font-size:17px}
-.rule h3::before{content:"^ ";color:var(--red)}
-.rule p{margin-top:6px}
-.rule .ur{font-size:15px;color:var(--soft)}
-.eg{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
-.eg li{font-size:17px}
-.eg u{text-decoration:none;border-bottom:3px solid var(--l2)}
-.eg i{font-style:normal;border-bottom:3px dotted var(--soft);color:var(--soft)}
-.eg em{font-style:normal;border-bottom:3px solid var(--l3)}
-.legend{font-size:14px;color:var(--soft);margin-top:8px}
-@media(max-width:520px){.svo span{font-size:16px}}
+.game{margin-top:20px;padding:26px}
+.game .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.game .top b{font-size:14px;color:var(--soft)}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3aa0ff,#ff5a5f,#2fd08a);transition:width .4s}
+.ask{margin-top:20px;font-size:20px;font-weight:800}
+.ask em{font-style:normal;padding:2px 10px;border-radius:8px;color:#0a0f1c}
+.ask .ur{display:block;font-size:15px;color:var(--soft);font-weight:400;line-height:1.9}
+.parts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.parts button{min-height:52px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:800 19px "Figtree",sans-serif;cursor:pointer;transition:transform .15s}
+.parts button:hover{border-color:rgba(255,255,255,.35)}
+.parts button.S{background:var(--gs);color:#0a0f1c;border-color:transparent}
+.parts button.V{background:var(--gv);color:#0a0f1c;border-color:transparent}
+.parts button.O{background:var(--go);color:#0a0f1c;border-color:transparent}
+.parts button.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{min-height:26px;margin-top:12px;font-weight:700;font-size:15px}
+.fb.ok{color:#5fe0a0}.fb.no{color:#ff8a8a}
+.gact{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.done{text-align:center;padding:10px 0}
+.done h3{font-size:30px}
+.done p{color:var(--soft);margin-top:6px}
 </style>
 <div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 3</p><h2>Grammar: subject, verb, object</h2>
-    <p class="ur urx">ہر جملے کے تین اہم حصے ہوتے ہیں۔ فاعل (subject) وہ ہے جو کام کرتا ہے۔ فعل (verb) خود کام ہے۔ مفعول (object) وہ ہے جس پر کام ہوتا ہے۔ اردو میں فعل جملے کے آخر میں آتا ہے، جیسے "بچوں کو جھولا پسند ہے"، لیکن انگریزی میں فعل ہمیشہ درمیان میں آتا ہے: پہلے فاعل، پھر فعل، پھر مفعول۔</p>
-    <div class="svo" aria-label="The kids, love, the swing">
-      <div style="--c:var(--l1)"><b>Subject</b><span>The kids</span><small>فاعل: کون؟</small></div>
-      <div style="--c:var(--red)"><b>Verb</b><span>love</span><small>فعل: کیا کیا؟</small></div>
-      <div style="--c:var(--l2)"><b>Object</b><span>the swing</span><small>مفعول: کس پر؟</small></div>
+  <section class="glass game" id="tap">
+    <div class="top"><h2 style="font-size:26px">Game: tap the parts</h2><b id="tcount">Sentence 1 of 5</b></div>
+    <p class="ur" style="font-size:15px;color:var(--soft)">جو حصہ پوچھا جائے اس پر ٹیپ کریں: پہلے فاعل، پھر فعل، پھر مفعول۔</p>
+    <div class="prog"><i id="tprog"></i></div>
+    <div id="tplay">
+      <p class="ask" id="task"></p>
+      <div class="parts" id="tparts"></div>
+      <p class="fb" id="tfb" aria-live="polite"></p>
+      <div class="gact"><button class="btn" type="button" id="tnext" hidden>Next sentence ›</button></div>
     </div>
-    <p style="margin-top:14px;color:var(--soft)">Subject = who does it. Verb = the action. Object = what the action happens to.</p>
-    <div class="rule">
-      <h3>An object is not a place or a time</h3>
-      <p>The object comes straight after the verb, with no small word like <b>on</b>, <b>in</b> or <b>over</b> in between.</p>
-      <p class="ur">مفعول فعل کے فوراً بعد آتا ہے۔ اگر درمیان میں on، in یا over جیسا چھوٹا لفظ آ جائے تو وہ حصہ مفعول نہیں، صرف جگہ بتا رہا ہے۔ اسی طرح every morning صرف وقت بتاتا ہے۔</p>
-      <ul class="eg">
-        <li>My brother reads <u>a book</u> <i>in the park</i>.</li>
-        <li>The old man feeds <u>the pigeons</u> <i>every morning</i>.</li>
-        <li>I sat <i>on the bench</i>. No object.</li>
-        <li>The birds fly <i>over the fountain</i>. No object.</li>
-      </ul>
-      <p class="legend">Green line = object · dotted line = where or when</p>
+    <div class="done" id="tdone" hidden>
+      <h3><span class="grad">Well done^</span></h3>
+      <p id="tscore"></p>
+      <div class="gact" style="justify-content:center;margin-top:16px"><button class="btn ghost" type="button" id="tagain">Play again</button><a class="btn" href="#words">Next: park words ›</a></div>
     </div>
   </section>
 </div>
+</main>
 
+<main id="words" class="view" hidden>
 <style>
-.qs{display:grid;gap:14px;margin-top:16px}
-.q{padding:14px 16px;border:1px solid var(--line);border-radius:6px}
-.q .bits{display:flex;flex-wrap:wrap;gap:8px}
-.q button{min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Figtree",sans-serif;cursor:pointer}
-.q button:hover{border-color:var(--ink)}
-.q button.none{border-style:dashed}
-.q button.ok{background:var(--l2);border-color:var(--l2);color:#fff}
-.q button.no{background:light-dark(#fde2e0,#3a1d1b);border-color:var(--red);color:var(--red)}
-.q .fb{min-height:22px;font-size:14px;font-weight:700;margin-top:6px}
+.score{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.score .bar{flex:1 1 220px;height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.score .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5a5f,#ffb347);transition:width .4s}
+.score b{font-size:15px}
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.card{position:relative;height:200px;perspective:900px}
+.in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.card.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center}
+.front{border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));cursor:pointer;color:var(--ink);font-family:inherit;width:100%}
+.front b{font-size:28px;font-weight:900;background:linear-gradient(90deg,#fff,#ffcfa1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.front small{color:var(--soft);font-size:13px}
+.bk{transform:rotateY(180deg);background:linear-gradient(150deg,#ff5a5f,#ffb347);color:#1a0b0b}
+.bk .ur{font-size:24px;line-height:1.7}
+.bk p{font-size:14px;font-weight:700}
+.bk .yn{display:flex;gap:6px;margin-top:4px}
+.bk .yn button{min-height:40px;padding:6px 12px;border-radius:999px;border:0;font:800 13px "Figtree",sans-serif;cursor:pointer;background:#1a0b0b;color:#fff}
+.bk .yn button+button{background:rgba(26,11,11,.18);color:#1a0b0b}
+.card.known .front{border-color:#5fe0a0;box-shadow:inset 0 0 0 2px #5fe0a0}
+.card.known .front small::after{content:" · known ✓";color:#5fe0a0}
+@media(max-width:900px){.deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.card{height:210px}.front b{font-size:22px}}
 </style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 4</p><h2>Find the object</h2>
-    <p class="ins">Tap the object. If there isn't one, tap "No object".</p>
-    <p class="ins ur">مفعول پر ٹیپ کریں۔ اگر جملے میں مفعول نہیں ہے تو "No object" پر ٹیپ کریں۔</p>
-    <div class="qs" id="find">
-      <div class="q" data-a="2"><div class="bits"><button type="button">My brother</button><button type="button">reads</button><button type="button">a book</button><button type="button">in the park.</button><button type="button" class="none">No object</button></div><div class="fb" aria-live="polite"></div></div>
-      <div class="q" data-a="3"><div class="bits"><button type="button">The birds</button><button type="button">fly</button><button type="button">over the fountain.</button><button type="button" class="none">No object</button></div><div class="fb" aria-live="polite"></div></div>
-      <div class="q" data-a="2"><div class="bits"><button type="button">The old man</button><button type="button">feeds</button><button type="button">the pigeons</button><button type="button">every morning.</button><button type="button" class="none">No object</button></div><div class="fb" aria-live="polite"></div></div>
-      <div class="q" data-a="2"><div class="bits"><button type="button">The kids</button><button type="button">love</button><button type="button">the swing.</button><button type="button" class="none">No object</button></div><div class="fb" aria-live="polite"></div></div>
-      <div class="q" data-a="3"><div class="bits"><button type="button">I</button><button type="button">sat</button><button type="button">on the bench.</button><button type="button" class="none">No object</button></div><div class="fb" aria-live="polite"></div></div>
-    </div>
-  </section>
+<div class="wrap page">
+  <a class="back" href="#home">‹ Home</a>
+  <h1>Park words<span class="ur">پارک کے الفاظ</span></h1>
+  <div class="tags"><span>Week 01 · The Park</span><span>12 words</span></div>
+  <p style="color:var(--soft);margin-top:14px">Flip a card, guess the meaning, then tell the truth: did you know it?</p>
+  <p class="ur" style="color:var(--soft);font-size:15px">کارڈ پلٹیں، معنی سوچیں، پھر ایمانداری سے بتائیں: کیا آپ کو آتا تھا؟</p>
+  <div class="score"><div class="bar"><i id="kbar"></i></div><b id="ktext">0 of 12 known</b><button class="btn ghost" type="button" id="kreset" style="min-height:42px;padding:8px 16px">Reset</button></div>
+  <div class="deck" id="deck">
+    <div class="card"><div class="in"><button class="face front" type="button"><b>bench</b><small>tap to flip</small></button><div class="face bk"><span class="ur">بینچ</span><p>An old man is sitting on the bench.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>swing</b><small>tap to flip</small></button><div class="face bk"><span class="ur">جھولا</span><p>The kids love the swing.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>slide</b><small>tap to flip</small></button><div class="face bk"><span class="ur">پھسلن</span><p>My little brother loves the slide.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>jogging track</b><small>tap to flip</small></button><div class="face bk"><span class="ur">جاگنگ ٹریک</span><p>My father walks on the jogging track.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>shade</b><small>tap to flip</small></button><div class="face bk"><span class="ur">سایہ</span><p>Let's sit in the shade of that tree.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>fresh air</b><small>tap to flip</small></button><div class="face bk"><span class="ur">تازہ ہوا</span><p>I feel the fresh air in the morning.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>breeze</b><small>tap to flip</small></button><div class="face bk"><span class="ur">ہلکی ٹھنڈی ہوا</span><p>A cool breeze is blowing.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>stroll</b><small>tap to flip</small></button><div class="face bk"><span class="ur">آرام سے ٹہلنا</span><p>We took a stroll after dinner.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>chirp</b><small>tap to flip</small></button><div class="face bk"><span class="ur">چہچہانا</span><p>Small birds chirp in the trees.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>rustle</b><small>tap to flip</small></button><div class="face bk"><span class="ur">سرسرانا</span><p>Dry leaves rustle under our feet.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>picnic</b><small>tap to flip</small></button><div class="face bk"><span class="ur">پکنک</span><p>Our family had a picnic on Sunday.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+    <div class="card"><div class="in"><button class="face front" type="button"><b>litter</b><small>tap to flip</small></button><div class="face bk"><span class="ur">کچرا</span><p>Please don't leave litter on the grass.</p><div class="yn"><button type="button" data-k="1">I knew it</button><button type="button" data-k="0">Not yet</button></div></div></div></div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;margin-top:22px"><a class="btn" href="#speak">Next: speaking ›</a></div>
 </div>
+</main>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
-.two div{background:var(--bg);border-radius:6px;padding:14px 16px}
-.two b{display:block;font-size:13px;color:var(--soft)}
-.two p{font-size:18px;margin-top:4px}
-.two p u{text-decoration:none;border-bottom:3px solid var(--l1)}
-.two p em{font-style:normal;border-bottom:3px solid var(--l2)}
-details{border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-top:10px}
-summary{cursor:pointer;font-weight:600;min-height:28px}
-details p{margin-top:8px;color:var(--soft)}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 5</p><h2>Grammar: two objects</h2>
-    <p class="ur urx">کچھ جملوں میں دو مفعول ہوتے ہیں۔ پہچاننے کے لیے دو سوال پوچھیں: کیا؟ (what) اور کس کو؟ (to whom)۔ She gave her son a balloon میں کیا دیا؟ a balloon۔ کس کو دیا؟ her son۔ "کس کو" والا حصہ indirect object کہلاتا ہے۔</p>
-    <div class="two">
-      <div><b>Person first: no "to"</b><p>He gave <u>his brother</u> <em>a book</em>.</p></div>
-      <div><b>Thing first: add "to"</b><p>He gave <em>a book</em> to <u>his brother</u>.</p></div>
-    </div>
-    <p class="legend">Blue line = to whom · green line = what</p>
-    <div class="rule">
-      <h3>Two small tips</h3>
-      <p>With <b>buy</b>, the long way uses <b>for</b>: I bought my sister an ice cream → I bought an ice cream <b>for</b> my sister.</p>
-      <p>Words like <b>charity</b>, <b>help</b> and <b>advice</b> sound natural the long way: He gave charity <b>to</b> the poor.</p>
-      <p class="ur">پہلے شخص ہو تو to نہیں لگتا، پہلے چیز ہو تو to لگتا ہے۔ buy کے ساتھ to کی جگہ for آتا ہے۔ charity، help اور advice جیسے الفاظ to والے طریقے سے زیادہ قدرتی لگتے ہیں۔</p>
-    </div>
-    <h3 style="margin-top:22px;font-size:18px">Practice: what, and to whom?</h3>
-    <details><summary>The boy threw his dog a ball.</summary><p>What: a ball · To whom: his dog · Long way: The boy threw a ball to his dog.</p></details>
-    <details><summary>I bought my sister an ice cream.</summary><p>What: an ice cream · For whom: my sister · Long way: I bought an ice cream for my sister.</p></details>
-    <details><summary>The gardener gave the children some flowers.</summary><p>What: some flowers · To whom: the children · Long way: The gardener gave some flowers to the children.</p></details>
-  </section>
-</div>
-
+<main id="speak" class="view" hidden>
 <style>
 .dlg{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
-.dlg li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
-.dlg b{font-size:14px;color:var(--c);padding-top:3px}
+.dlg li{display:flex;flex-direction:column;max-width:80%;padding:12px 16px;border-radius:18px}
+.dlg li.a{background:rgba(92,196,255,.12);border:1px solid rgba(92,196,255,.3);border-bottom-left-radius:6px}
+.dlg li.b{background:rgba(255,138,80,.12);border:1px solid rgba(255,138,80,.3);border-bottom-right-radius:6px;margin-left:auto}
+.dlg b{font-size:13px;color:var(--soft)}
 .dlg p{font-size:18px}
-.dlg .ur{font-size:14px;color:var(--soft);line-height:1.9;display:block}
+.dlg .ur{font-size:14px;color:var(--soft);line-height:1.9}
+.prompts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.prompts li{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border-left:4px solid var(--red)}
+.prompts p{font-size:18px;font-weight:700}
+.prompts .ur{font-size:15px;font-weight:400;color:var(--soft)}
+@media(max-width:560px){.dlg li{max-width:92%}}
 </style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 6</p><h2>Dialogue</h2>
-    <p class="ins">Read it aloud with a partner. One of you is Sara, the other is Qasim.</p>
-    <p class="ins ur">کسی ساتھی کے ساتھ اونچی آواز میں پڑھیں۔ ایک سارہ بنے، دوسرا قاسم۔</p>
+<div class="wrap page">
+  <a class="back" href="#home">‹ Home</a>
+  <h1>Speaking<span class="ur">بول چال</span></h1>
+  <div class="tags"><span>Week 01 · The Park</span><span>Friday live call · 8 PM</span></div>
+  <section class="glass step">
+    <p class="n">PART 1</p><h2>A morning in the park</h2>
+    <p class="ur" style="font-size:15px;color:var(--soft);margin-top:6px">کسی ساتھی کے ساتھ اونچی آواز میں پڑھیں۔ ایک سارہ بنے، دوسرا قاسم۔</p>
     <ol class="dlg">
-      <li style="--c:var(--red)"><b>Sara</b><p>Good morning, Qasim! Are you going for a stroll?<span class="ur">صبح بخیر قاسم! سیر کو جا رہے ہو؟</span></p></li>
-      <li style="--c:var(--l1)"><b>Qasim</b><p>Yes. The fresh air feels great today.<span class="ur">ہاں، آج تازہ ہوا بہت اچھی لگ رہی ہے۔</span></p></li>
-      <li style="--c:var(--red)"><b>Sara</b><p>Listen! The birds are chirping.<span class="ur">سنو! پرندے چہچہا رہے ہیں۔</span></p></li>
-      <li style="--c:var(--l1)"><b>Qasim</b><p>And the leaves are rustling in the breeze.<span class="ur">اور ہوا میں پتے سرسرا رہے ہیں۔</span></p></li>
-      <li style="--c:var(--red)"><b>Sara</b><p>Let's sit on that bench in the shade.<span class="ur">چلو اُس سائے والے بینچ پر بیٹھتے ہیں۔</span></p></li>
-      <li style="--c:var(--l1)"><b>Qasim</b><p>Look, that man is giving his son a balloon.<span class="ur">دیکھو، وہ آدمی اپنے بیٹے کو غبارہ دے رہا ہے۔</span></p></li>
-      <li style="--c:var(--red)"><b>Sara</b><p>And the kids love the swings and the slide.<span class="ur">اور بچوں کو جھولے اور پھسلن بہت پسند ہیں۔</span></p></li>
-      <li style="--c:var(--l1)"><b>Qasim</b><p>Someone left litter near the jogging track.<span class="ur">کسی نے جاگنگ ٹریک کے پاس کچرا پھینک دیا ہے۔</span></p></li>
-      <li style="--c:var(--red)"><b>Sara</b><p>I'll throw it in the bin.<span class="ur">میں اسے کوڑے دان میں ڈال دیتی ہوں۔</span></p></li>
-      <li style="--c:var(--l1)"><b>Qasim</b><p>Thanks! Let's have a picnic here on Sunday.<span class="ur">شکریہ! اتوار کو یہاں پکنک کرتے ہیں۔</span></p></li>
+      <li class="a"><b>Sara</b><p>Good morning, Qasim! Are you going for a stroll?</p><span class="ur">صبح بخیر قاسم! سیر کو جا رہے ہو؟</span></li>
+      <li class="b"><b>Qasim</b><p>Yes. The fresh air feels great today.</p><span class="ur">ہاں، آج تازہ ہوا بہت اچھی لگ رہی ہے۔</span></li>
+      <li class="a"><b>Sara</b><p>Listen! The birds are chirping.</p><span class="ur">سنو! پرندے چہچہا رہے ہیں۔</span></li>
+      <li class="b"><b>Qasim</b><p>Let's sit on that bench in the shade.</p><span class="ur">چلو اُس سائے والے بینچ پر بیٹھتے ہیں۔</span></li>
+      <li class="a"><b>Sara</b><p>Look, the kids love the swing.</p><span class="ur">دیکھو، بچوں کو جھولا بہت پسند ہے۔</span></li>
+      <li class="b"><b>Qasim</b><p>Let's have a picnic here on Sunday.</p><span class="ur">اتوار کو یہاں پکنک کرتے ہیں۔</span></li>
     </ol>
   </section>
-</div>
-
-<style>
-.fill{display:grid;gap:10px;margin-top:16px}
-.fill label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px}
-.fill select{font:600 16px "Figtree",sans-serif;min-height:44px;padding:6px 10px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.fill select.ok{border-color:var(--l2);background:light-dark(#e6f4e6,#173019)}
-.fill select.no{border-color:var(--red);background:light-dark(#fde2e0,#3a1d1b)}
-.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:12px 14px;background:var(--bg);border-radius:6px;font-size:15px}
-.pool b{margin-inline-end:6px}
-.act{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.act button{min-height:44px;padding:8px 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--card);font:700 16px "Figtree",sans-serif;cursor:pointer}
-.act button.g{background:transparent;color:var(--ink)}
-.act span{font-weight:700;font-size:15px}
-</style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 7</p><h2>Fill in the blanks</h2>
-    <p class="ins">Choose a word from the answer pool for each blank, then press Check.</p>
-    <p class="ins ur">ہر خالی جگہ کے لیے نیچے دیے گئے الفاظ میں سے ایک چنیں، پھر Check دبائیں۔</p>
-    <div class="pool"><b>Answer pool:</b> shade · chirping · litter · stroll · rustle · to</div>
-    <div class="fill" id="fill">
-      <label>1. Let's sit in the <select id="f1" data-a="shade"><option value="">…</option><option>shade</option><option>chirping</option><option>litter</option><option>stroll</option><option>rustle</option><option>to</option></select> of that tree.</label>
-      <label>2. Listen! The birds are <select id="f2" data-a="chirping"><option value="">…</option><option>shade</option><option>chirping</option><option>litter</option><option>stroll</option><option>rustle</option><option>to</option></select>.</label>
-      <label>3. Please don't leave <select id="f3" data-a="litter"><option value="">…</option><option>shade</option><option>chirping</option><option>litter</option><option>stroll</option><option>rustle</option><option>to</option></select> on the grass.</label>
-      <label>4. We took a <select id="f4" data-a="stroll"><option value="">…</option><option>shade</option><option>chirping</option><option>litter</option><option>stroll</option><option>rustle</option><option>to</option></select> after dinner.</label>
-      <label>5. Dry leaves <select id="f5" data-a="rustle"><option value="">…</option><option>shade</option><option>chirping</option><option>litter</option><option>stroll</option><option>rustle</option><option>to</option></select> under our feet.</label>
-      <label>6. He gave a book <select id="f6" data-a="to"><option value="">…</option><option>shade</option><option>chirping</option><option>litter</option><option>stroll</option><option>rustle</option><option>to</option></select> his brother.</label>
-    </div>
-    <div class="act"><button type="button" id="check">Check</button><button type="button" class="g" id="clear">Clear</button><span id="score" aria-live="polite"></span></div>
-  </section>
-</div>
-
-<style>
-.ord{display:grid;gap:16px;margin-top:16px}
-.ord .o{padding:14px 16px;border:1px solid var(--line);border-radius:6px}
-.ord .ans{min-height:48px;border-bottom:2px dashed var(--line);font-size:19px;font-weight:600;padding:8px 2px}
-.ord .ans.ok{border-bottom-color:var(--l2);color:var(--l2)}
-.ord .ans.no{border-bottom-color:var(--red)}
-.ord .bits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ord .bits button{min-height:44px;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Figtree",sans-serif;cursor:pointer}
-.ord .bits button:disabled{opacity:.3;cursor:default}
-.ord .rs{margin-top:8px;background:none;border:0;color:var(--soft);font:600 14px "Figtree",sans-serif;cursor:pointer;min-height:36px;padding:0}
-</style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 8</p><h2>Put the words in order</h2>
-    <p class="ins">Tap the pieces in the right order to build the sentence.</p>
-    <p class="ins ur">ٹکڑوں کو صحیح ترتیب میں ٹیپ کر کے جملہ بنائیں۔ یاد رکھیں: فاعل، پھر فعل، پھر مفعول۔</p>
-    <div class="ord" id="ord">
-      <div class="o" data-a="He gave his brother a book."><div class="ans" aria-live="polite"></div><div class="bits"><button type="button">a book.</button><button type="button">gave</button><button type="button">He</button><button type="button">his brother</button></div><button type="button" class="rs">Start again</button></div>
-      <div class="o" data-a="The boy threw a ball to his dog."><div class="ans" aria-live="polite"></div><div class="bits"><button type="button">to his dog.</button><button type="button">The boy</button><button type="button">a ball</button><button type="button">threw</button></div><button type="button" class="rs">Start again</button></div>
-      <div class="o" data-a="I feel the fresh air in the morning."><div class="ans" aria-live="polite"></div><div class="bits"><button type="button">the fresh air</button><button type="button">in the morning.</button><button type="button">feel</button><button type="button">I</button></div><button type="button" class="rs">Start again</button></div>
-    </div>
-  </section>
-</div>
-
-<style>
-.turn{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
-.turn li{padding:14px 16px;background:var(--bg);border-radius:6px;border-inline-start:4px solid var(--red)}
-.turn p{font-size:18px;font-weight:600}
-.turn .ur{font-size:15px;font-weight:400;color:var(--soft)}
-.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:22px}
-.week div{border:1px solid var(--line);border-radius:6px;padding:10px;font-size:14px}
-.week b{display:block;font-size:13px;color:var(--soft)}
-.week div.today{border:2px solid var(--red)}
-.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:18px 24px}
-.next span{color:var(--soft)}
-@media(max-width:760px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<div class="wrap">
-  <section class="card ex">
-    <p class="k">Exercise 9</p><h2>Your turn</h2>
-    <p class="ins">Prepare these and bring them to the Friday live call at 8 PM.</p>
-    <p class="ins ur">یہ تیار کریں اور جمعہ رات 8 بجے کی لائیو کال پر ساتھ لائیں۔</p>
-    <ul class="turn">
-      <li><p>Describe a park near you in 3 sentences. Use subject + verb + object.</p><p class="ur">اپنے قریبی پارک کو تین جملوں میں بیان کریں۔ ہر جملے میں فاعل، فعل اور مفعول ہو۔</p></li>
-      <li><p>Make one sentence with "give" and both objects. Then flip it.</p><p class="ur">give کے ساتھ ایک جملہ بنائیں جس میں دونوں مفعول ہوں، پھر اسے پلٹ کر بولیں۔</p></li>
-      <li><p>Start a story: "One evening in the park…"</p><p class="ur">ایک کہانی شروع کریں: One evening in the park…</p></li>
+  <section class="glass step">
+    <p class="n">PART 2</p><h2>Your turn, for Friday's call</h2>
+    <ul class="prompts">
+      <li><p>Describe a park near you in 3 sentences. Each one needs a subject, a verb and an object.</p><p class="ur">اپنے قریبی پارک کو تین جملوں میں بیان کریں۔ ہر جملے میں فاعل، فعل اور مفعول ہو۔</p></li>
+      <li><p>Use 3 words from this week's cards in one short story.</p><p class="ur">اس ہفتے کے تین الفاظ ایک چھوٹی سی کہانی میں استعمال کریں۔</p></li>
     </ul>
-    <h3 style="margin-top:24px;font-size:18px">This week in the community</h3>
-    <div class="week" id="week">
-      <div data-d="1"><b>Mon</b>Word of the day</div>
-      <div data-d="2"><b>Tue</b>Voice note</div>
-      <div data-d="3"><b>Wed</b>Debate</div>
-      <div data-d="4"><b>Thu</b>Picture description</div>
-      <div data-d="5"><b>Fri</b>Live call, 8 PM</div>
-      <div data-d="6"><b>Sat</b>Story building</div>
-    </div>
   </section>
-  <div class="card next"><a class="btn" href="#home">‹ All lessons</a><span>Next: Week 02 · Winter, from 21 Dec</span></div>
 </div>
 </main>
 
 <style>
-.join{background:#1f2430;color:#fff;margin-top:40px;padding-block:clamp(36px,5vw,56px)}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.join{margin-top:48px;padding-block:clamp(36px,5vw,56px);border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,90,95,.08))}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
 .join h2{font-size:clamp(26px,3.4vw,34px)}
-.join h2 b{color:#ff6a5e}
-.join p{color:#c7ccd6;margin-top:8px}
-.join .ur{font-size:15px;margin-top:4px}
-.join .btn{border-color:#fff;background:#fff;color:#1f2430}
-.join small{display:block;color:#c7ccd6;font-size:14px;margin-top:8px;text-align:center}
-footer{background:#161a22;color:#9aa2b1;font-size:14px;padding:20px 0}
+.join h2 b{color:var(--red)}
+.join p{color:var(--soft);margin-top:8px}
+.join .ur{font-size:15px;margin-top:2px}
+.join small{display:block;color:var(--soft);font-size:14px;margin-top:8px;text-align:center}
+footer{color:var(--soft);font-size:14px;padding:22px 0;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:700px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -485,73 +318,115 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h2>Learn with us<b>^</b></h2>
-      <p>Free English Community on WhatsApp: short daily activities and a live audio call every Friday at 8 PM.</p>
-      <p class="ur">واٹس ایپ پر مفت انگلش کمیونٹی: روزانہ مختصر سرگرمیاں اور ہر جمعہ رات 8 بجے لائیو آڈیو کال۔</p>
+      <p>Free English Community on WhatsApp, with a live audio call every Friday at 8 PM.</p>
+      <p class="ur">واٹس ایپ پر مفت انگلش کمیونٹی، ہر جمعہ رات 8 بجے لائیو آڈیو کال۔</p>
     </div>
     <div><a class="btn" href="https://wa.me/923104901000?text=I%20want%20to%20join%20the%20English%20Community" target="_blank" rel="noopener">Join on WhatsApp</a><small>WhatsApp <span dir="ltr">0310 4901000</span></small></div>
   </div>
 </section>
-<footer><div class="wrap"><span>Still Not Educated^ · Qasim Zia</span><span>Everyday places · Week 01: The Park</span></div></footer>
+<footer><div class="wrap"><span>Still Not Educated^ · Qasim Zia</span><span>Week 01 · The Park</span></div></footer>
 
 <script>
 {
   const views = [...document.querySelectorAll('.view')];
+  const links = [...document.querySelectorAll('nav a')];
   const show = () => {
     const id = location.hash.slice(1);
     const v = views.find(x => x.id === id);
     if (v || !id) {
       const target = v || views[0];
       views.forEach(x => x.hidden = x !== target);
+      links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + target.id));
       window.scrollTo(0, 0);
     }
   };
   addEventListener('hashchange', show);
   show();
 
-  document.querySelectorAll('#find .q').forEach(q => {
-    const bs = [...q.querySelectorAll('button')];
-    const fb = q.querySelector('.fb');
-    bs.forEach((b, i) => b.addEventListener('click', () => {
-      bs.forEach(x => x.classList.remove('ok', 'no'));
-      const ans = +q.dataset.a;
-      const isNone = b.classList.contains('none');
-      const correct = isNone ? bs[ans].classList.contains('none') : i === ans;
-      b.classList.add(correct ? 'ok' : 'no');
-      fb.textContent = correct ? 'Correct · درست' : 'Not this one. Try again · دوبارہ کوشش کریں';
+  const S = [
+    [['The kids', 'S'], ['love', 'V'], ['the swing', 'O']],
+    [['My brother', 'S'], ['reads', 'V'], ['a book', 'O'], ['in the park', '']],
+    [['The old man', 'S'], ['feeds', 'V'], ['the pigeons', 'O'], ['every morning', '']],
+    [['The gardener', 'S'], ['waters', 'V'], ['the plants', 'O']],
+    [['We', 'S'], ['eat', 'V'], ['ice cream', 'O'], ['on the bench', '']]
+  ];
+  const ROLES = [['S', 'subject', 'فاعل', 'var(--gs)'], ['V', 'verb', 'فعل', 'var(--gv)'], ['O', 'object', 'مفعول', 'var(--go)']];
+  const $ = id => document.getElementById(id);
+  let si = 0, ri = 0, first = 0, miss = false;
+  const ask = () => {
+    const r = ROLES[ri];
+    $('task').innerHTML = 'Tap the <em style="background:' + r[3] + '">' + r[1] + '</em><span class="ur">' + r[2] + ' پر ٹیپ کریں</span>';
+  };
+  const load = () => {
+    ri = 0;
+    $('tcount').textContent = 'Sentence ' + (si + 1) + ' of ' + S.length;
+    $('tprog').style.width = (si / S.length * 100) + '%';
+    $('tfb').textContent = ''; $('tfb').className = 'fb';
+    $('tnext').hidden = true;
+    const box = $('tparts');
+    box.textContent = '';
+    S[si].forEach(([txt, role]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = txt; b.dataset.r = role;
+      b.addEventListener('click', () => tap(b));
+      box.appendChild(b);
+    });
+    ask();
+  };
+  const tap = b => {
+    if (ri > 2 || b.classList.contains('S') || b.classList.contains('V') || b.classList.contains('O')) return;
+    const want = ROLES[ri][0];
+    if (b.dataset.r === want) {
+      b.classList.add(want);
+      ri++;
+      $('tfb').className = 'fb ok';
+      if (ri > 2) {
+        if (!miss) first++;
+        miss = false;
+        $('tfb').textContent = 'Correct! Subject, verb, object. · بالکل درست!';
+        $('task').textContent = '';
+        $('tnext').hidden = false;
+        $('tnext').textContent = si === S.length - 1 ? 'See my score ›' : 'Next sentence ›';
+      } else {
+        $('tfb').textContent = 'Yes!';
+        ask();
+      }
+    } else {
+      miss = true;
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      $('tfb').className = 'fb no';
+      $('tfb').textContent = b.dataset.r === '' ? 'That part only tells where or when. · یہ صرف جگہ یا وقت بتاتا ہے' : 'Not this one. Try again. · دوبارہ کوشش کریں';
+    }
+  };
+  $('tnext').addEventListener('click', () => {
+    si++;
+    if (si < S.length) return load();
+    $('tprog').style.width = '100%';
+    $('tplay').hidden = true; $('tdone').hidden = false;
+    $('tscore').textContent = first + ' of ' + S.length + ' sentences right on the first try.';
+  });
+  $('tagain').addEventListener('click', () => { si = 0; first = 0; miss = false; $('tplay').hidden = false; $('tdone').hidden = true; load(); });
+  load();
+
+  const cards = [...document.querySelectorAll('#deck .card')];
+  let known = new Set();
+  try { known = new Set(JSON.parse(localStorage.getItem('sne-known-w1') || '[]')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('sne-known-w1', JSON.stringify([...known])); } catch (e) {} };
+  const paint = () => {
+    cards.forEach((c, i) => c.classList.toggle('known', known.has(i)));
+    $('kbar').style.width = (known.size / cards.length * 100) + '%';
+    $('ktext').textContent = known.size + ' of ' + cards.length + ' known';
+  };
+  cards.forEach((c, i) => {
+    c.querySelector('.front').addEventListener('click', () => c.classList.add('on'));
+    c.querySelectorAll('.yn button').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.k === '1') known.add(i); else known.delete(i);
+      save(); paint(); c.classList.remove('on');
     }));
   });
-
-  const sels = [...document.querySelectorAll('#fill select')];
-  const score = document.getElementById('score');
-  document.getElementById('check').addEventListener('click', () => {
-    let n = 0;
-    sels.forEach(s => { const ok = s.value === s.dataset.a; if (ok) n++; s.classList.toggle('ok', ok); s.classList.toggle('no', !ok); });
-    score.textContent = n + ' / ' + sels.length + ' correct';
-  });
-  document.getElementById('clear').addEventListener('click', () => {
-    sels.forEach(s => { s.value = ''; s.classList.remove('ok', 'no'); });
-    score.textContent = '';
-  });
-  sels.forEach(s => s.addEventListener('change', () => s.classList.remove('ok', 'no')));
-
-  document.querySelectorAll('#ord .o').forEach(o => {
-    const ans = o.querySelector('.ans');
-    const bits = [...o.querySelectorAll('.bits button')];
-    let picked = [];
-    const check = () => {
-      ans.textContent = picked.join(' ');
-      ans.classList.remove('ok', 'no');
-      if (picked.length === bits.length) ans.classList.add(ans.textContent === o.dataset.a ? 'ok' : 'no');
-    };
-    bits.forEach(b => b.addEventListener('click', () => { picked.push(b.textContent); b.disabled = true; check(); }));
-    o.querySelector('.rs').addEventListener('click', () => { picked = []; bits.forEach(b => b.disabled = false); check(); });
-  });
-
-  const d = new Date().getDay();
-  const t = document.querySelector('#week [data-d="' + d + '"]');
-  if (t) t.classList.add('today');
+  $('kreset').addEventListener('click', () => { known.clear(); save(); paint(); cards.forEach(c => c.classList.remove('on')); });
+  paint();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

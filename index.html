@@ -376,6 +376,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </section>
 <footer><div class="wrap"><span>Still Not Educated^ · Qasim Zia · Zia IT Training Center</span><span class="flinks"><a href="https://ziait.pk" target="_blank" rel="noopener">ziait.pk</a><a href="https://www.instagram.com/ziait.pk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ziait.pk" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/ziait.pk" target="_blank" rel="noopener">Facebook</a></span></div></footer>
 
+<style>
+.toast{position:fixed;left:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:12px;max-width:min(380px,calc(100vw - 32px));padding:12px 16px 12px 12px;border-radius:18px;background:rgba(16,22,38,.92);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.45);backdrop-filter:blur(10px);transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.4,1),opacity .3s}
+.toast.on{transform:none;opacity:1}
+.toast .av{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,rgba(255,90,95,.25),rgba(255,179,71,.25));display:grid;place-items:center}
+.toast .av .crt{width:28px}
+.toast b{display:block;font-size:15px}
+.toast .ur{display:block;font-size:13px;color:var(--soft);line-height:1.8}
+.toast .x{margin-left:auto;align-self:flex-start;background:none;border:0;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;min-width:32px;min-height:32px}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="av"><span class="crt" role="img" aria-label="caret"></span></span><span><b>Someone new just joined the journey</b><span class="ur">ابھی ایک نئے ساتھی نے سفر شروع کیا ہے</span></span><button class="x" type="button" id="tx" aria-label="Close">×</button></div>
 <script>
 {
   const CARET = '<svg viewBox="0 0 40 34"><g class="body"><path d="M3 29 L20 12 L37 29" fill="none" stroke="url(#cg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><g class="lids"><circle cx="15" cy="25" r="3.2" fill="#fff"/><circle cx="25" cy="25" r="3.2" fill="#fff"/><circle class="pp" cx="15" cy="25" r="1.6" fill="#1a0b0b"/><circle class="pp" cx="25" cy="25" r="1.6" fill="#1a0b0b"/></g></g></svg>';
@@ -393,6 +403,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       c.querySelectorAll('.pp').forEach(p => p.setAttribute('transform', 'translate(' + (dx / d * k).toFixed(2) + ' ' + (dy / d * k).toFixed(2) + ')'));
     });
   });
+
+  {
+    const TOPIC = 'https://ntfy.sh/sne-english-journey-qz7f3k2';
+    const me = (crypto.randomUUID && crypto.randomUUID()) || String(Math.random()).slice(2);
+    const box = document.getElementById('toast');
+    let hideT = 0, last = 0;
+    const pop = () => {
+      const now = Date.now();
+      if (now - last < 4000) return;
+      last = now;
+      box.classList.add('on');
+      clearTimeout(hideT);
+      hideT = setTimeout(() => box.classList.remove('on'), 6000);
+    };
+    document.getElementById('tx').addEventListener('click', () => box.classList.remove('on'));
+    try {
+      const es = new EventSource(TOPIC + '/sse');
+      es.onmessage = e => {
+        try {
+          const d = JSON.parse(e.data);
+          if (d.event !== 'message') return;
+          const m = JSON.parse(d.message);
+          if (m.k === 'sne-join' && m.id !== me) pop();
+        } catch (err) {}
+      };
+    } catch (err) {}
+    let seen = true;
+    try { seen = !!localStorage.getItem('sne-seen'); if (!seen) localStorage.setItem('sne-seen', '1'); } catch (err) {}
+    if (!seen) setTimeout(() => {
+      fetch(TOPIC, { method: 'POST', body: JSON.stringify({ k: 'sne-join', id: me }) }).catch(() => {});
+    }, 1500);
+  }
   const insWords = ['park', 'swing', 'bench', 'breeze', 'shade', 'you'];
   let wi = 0;
   const ins = document.getElementById('ins');
